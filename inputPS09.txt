@@ -1,0 +1,19 @@
+# PS09 - Flood Supply Drone Agent : input graph
+# Format : one edge per line ->  <node1> <node2> <travel_cost>
+#          (fields may be separated by spaces or commas)
+# Optional: a line "GRAPH_TYPE : directed" makes every edge one-way (default: undirected)
+# Lines starting with '#' and blank lines are ignored.
+
+GRAPH_TYPE : undirected
+
+A B 15
+A C 10
+A D 17
+A G 5
+B D 12
+C G 7
+D E 2
+D F 10
+D H 4
+F H 11
+G H 25
