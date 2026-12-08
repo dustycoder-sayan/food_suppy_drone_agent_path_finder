@@ -1,0 +1,96 @@
+The graph
+(undirected, 8 nodes, read from 'inputPS09.txt')
+A -> B(15), C(10), D(17), G(5)
+B -> A(15), D(12)
+C -> A(10), G(7)
+D -> A(17), B(12), E(2), F(10), H(4)
+G -> A(5), C(7), H(25)
+E -> D(2)
+F -> D(10), H(11)
+H -> D(4), F(11), G(25)
+Input Start Node : A
+Input Goal Node  : F
+
+RBFS Algorithm
+{'A': 41.5, 'B': 54.4, 'C': 46.5, 'D': 50.17, 'G': 43.9, 'E': 52.17, 'F': 0, 'H': 49.5}
+Current Open List
+[('A', 41.5)]
+Visited Nodes until Now
+[]
+Current Open List
+[('AG', 48.9), ('AC', 56.5), ('AD', 67.17), ('AB', 69.4)]
+Visited Nodes until Now
+['A']
+Current Open List
+[('AC', 56.5), ('AGC', 58.5), ('AD', 67.17), ('AB', 69.4), ('AGH', 79.5)]
+Visited Nodes until Now
+['A', 'G']
+Current Open List
+[('AC', 56.5), ('AG', 58.5), ('AD', 67.17), ('AB', 69.4)]
+Visited Nodes until Now
+['A', 'G']
+Current Open List
+[('AG', 58.5), ('ACG', 60.9), ('AD', 67.17), ('AB', 69.4)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('AG', 58.5), ('AC', 60.9), ('AD', 67.17), ('AB', 69.4)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('AGC', 58.5), ('AC', 60.9), ('AD', 67.17), ('AB', 69.4), ('AGH', 79.5)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('AC', 60.9), ('AD', 67.17), ('AB', 69.4), ('AGH', 79.5), ('AGC', inf)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('AC', 60.9), ('AD', 67.17), ('AB', 69.4), ('AG', 79.5)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('ACG', 60.9), ('AD', 67.17), ('AB', 69.4), ('AG', 79.5)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('AD', 67.17), ('AB', 69.4), ('AG', 79.5), ('ACGH', 91.5)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('AD', 67.17), ('AB', 69.4), ('AG', 79.5), ('ACG', 91.5)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('AD', 67.17), ('AB', 69.4), ('AG', 79.5), ('AC', 91.5)]
+Visited Nodes until Now
+['A', 'G', 'C']
+Current Open List
+[('ADF', 67.17), ('AB', 69.4), ('ADH', 70.5), ('ADE', 71.17), ('AG', 79.5), ('ADB', 83.4), ('AC', 91.5)]
+Visited Nodes until Now
+['A', 'G', 'C', 'D']
+Final Path : ('ADF', 27)
+
+
+Complexity Analysis of RBFS:
+  b (max branching factor) = 5, d (solution depth) = 2, V (nodes) = 8
+
+  Time Complexity
+    Heuristic computation : O(V * V!) in the worst case, because h(n) is the
+                            average over all simple paths from n to the goal,
+                            found by exhaustive DFS from every node.
+    RBFS search           : O(b^d) in the worst case, because RBFS can re-expand
+                            nodes each time it unwinds and re-descends a subtree.
+    Overall               : dominated by the heuristic computation, since
+                            V! grows much faster than b^d.
+    Measured              : 15 nodes generated, 5 distinct nodes visited
+    Heuristic time        : 0.0680 ms (average of 1000 runs)
+    Search time           : 0.0278 ms (average of 1000 runs)
+    Total time            : 0.0958 ms
+
+  Space Complexity
+    Theoretical : O(b*d) for the search, since only the current path and the
+                  siblings along it are kept in memory. The heuristic table adds
+                  O(V), and the DFS used to build it needs O(V) stack depth.
+    Measured    : max recursion depth = 2, max open list length = 7
+    Bound check : b*d = 10, heuristic table size = 8
